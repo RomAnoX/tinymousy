@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>tinymousy Settings</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f5f7; --fg: #1d1d1f; --muted: #6e6e73;
+    --chip: #fff; --chip-line: #d2d2d7;
+    --accent: #0a84ff; --on-accent: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #2a2a2c; --fg: #f5f5f7; --muted: #98989d; --chip: #3a3a3c; --chip-line: #4a4a4d; }
+  }
+  @supports (color: -apple-system-control-accent) { :root { --accent: -apple-system-control-accent; } }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 22px 24px; background: var(--bg); color: var(--fg);
+         font: 13px/1.4 -apple-system, system-ui, sans-serif; user-select: none; }
+
+  fieldset { border: 0; padding: 0; margin: 0 0 22px; }
+  legend { padding: 0; font-weight: 600; font-size: 14px; }
+  .hint { margin: 2px 0 10px; color: var(--muted); font-size: 12px; }
+
+  .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .chips label { position: relative; }
+  .chips input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .chips span { display: block; padding: 7px 6px; text-align: center; border-radius: 7px; font-size: 12px;
+                background: var(--chip); border: 1px solid var(--chip-line); transition: background .12s, border-color .12s; }
+  .chips input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .chips input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .summary { margin: 0; padding-top: 14px; border-top: 1px solid var(--chip-line); color: var(--muted); font-size: 12px; }
+  .summary b { color: var(--fg); font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { .chips span { transition: none; } }
+</style>
+</head>
+<body>
+<fieldset id="duration">
+  <legend>Run for</legend>
+  <p class="hint">How long a session lasts before it stops itself.</p>
+  <div class="chips"></div>
+</fieldset>
+<fieldset id="interval">
+  <legend>Move</legend>
+  <p class="hint">How often the pointer gets a nudge.</p>
+  <div class="chips"></div>
+</fieldset>
+<fieldset id="counter">
+  <legend>Counter</legend>
+  <p class="hint">What the menu bar shows while running. Until stopped always shows time elapsed.</p>
+  <div class="chips"></div>
+</fieldset>
+<p class="summary" id="summary"></p>
+<script>
+  const t = setInterval(async () => {
+    if (!window.tiny) return;
+    clearInterval(t);
+    const { durations, intervals, counters, defaults } = await tiny.api.call('getSettings');
+    const cur = { ...defaults };
+    const labels = Object.fromEntries([...durations, ...intervals, ...counters].map(([id, label]) => [id, label]));
+    const summary = () => document.getElementById('summary').innerHTML =
+      `New sessions start as <b>${labels[cur.duration].toLowerCase()}</b>, moving <b>${labels[cur.interval].toLowerCase()}</b>, showing <b>${labels[cur.counter].toLowerCase()}</b>. Applies now if idle, and at every launch.`;
+
+    for (const [key, items] of [['duration', durations], ['interval', intervals], ['counter', counters]]) {
+      const box = document.querySelector(`#${key} .chips`);
+      for (const [id, label] of items) {
+        const l = document.createElement('label');
+        const r = Object.assign(document.createElement('input'), { type: 'radio', name: key, value: id, checked: id === cur[key] });
+        const s = document.createElement('span');
+        s.textContent = label;
+        r.onchange = () => { cur[key] = id; summary(); tiny.api.call('setDefaults', cur); };
+        l.append(r, s);
+        box.append(l);
+      }
+    }
+    summary();
+  }, 50);
+</script>
+</body>
+</html>

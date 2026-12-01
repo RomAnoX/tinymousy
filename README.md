@@ -20,12 +20,14 @@ Teams flips you to "Away" after a few minutes without input. Your Mac locks the 
 - **Run for as long as you need**: until stopped, 30 min, 1 h, 2 h, 4 h or 8 h
 - **Choose how often it moves**: every 30 s, 1 min or 2 min
 - **Auto-stop**: switches itself off when the timer ends
+- **Session counter**: the menu bar shows time elapsed or time left
+- **Settings window**: choose default run time, move interval and counter style
 - **At-a-glance status**: the tray icon changes when it's running
-- **Tiny**: about 90 lines of JavaScript, built with tinyjs and a native webview, no Electron
+- **Tiny**: about 150 lines of JavaScript, built with tinyjs and a native webview, no Electron
 
 ## Download
 
-Grab the latest build from the [Releases page](https://github.com/RomAnoX/tinymousy/releases/latest) (`tinymousy-0.1.0-macos.zip`, universal binary for Apple Silicon and Intel).
+Grab the latest build from the [Releases page](https://github.com/RomAnoX/tinymousy/releases/latest) (`tinymousy-0.2.0-macos.zip`, universal binary for Apple Silicon and Intel).
 
 1. Unzip and move `tinymousy.app` to Applications.
 2. Open it. The app isn't notarized, so if macOS blocks it, right-click the app and choose **Open**, or run `xattr -dr com.apple.quarantine /Applications/tinymousy.app`.
