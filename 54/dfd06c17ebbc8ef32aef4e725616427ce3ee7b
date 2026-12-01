@@ -1,0 +1,29 @@
+src/main.js
+  s_df610ad3ed38e3::t_b71d34a0c79642 33,80,93-94,96,98-99,103-105,107,110-111
+  s_df610ad3ed38e3::t_ded73b256631db 34,43-44,52,54,65-67,87,124
+  s_df610ad3ed38e3::t_0546f35e2f64a8 27-32,62-64,86,95,97,100-102,118
+src/frontend/settings.html
+  s_df610ad3ed38e3::t_0546f35e2f64a8 50-54,60-62,64,66
+  s_df610ad3ed38e3::t_b71d34a0c79642 1-6,37-39,56-59,79-82
+  s_df610ad3ed38e3::t_175a2cf07251f3 7-36,40-49,55,63,65,67-78
+tinyjs.json
+  s_df610ad3ed38e3::t_05891ce340d90b 6
+README.md
+  s_df610ad3ed38e3::t_05891ce340d90b 23-24,26,30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "54dfd06c17ebbc8ef32aef4e725616427ce3ee7b",
+  "prompts": {},
+  "sessions": {
+    "s_df610ad3ed38e3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "33c64ed9-94d1-4f24-b0a6-494cf29c3ca0",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Ulises Acosta <ulises.xsoft@gmail.com>"
+    }
+  }
+}
